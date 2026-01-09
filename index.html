@@ -1,27 +1,33 @@
 <!-- 
-  Artifact: Interactive AI Competency Terminal (Executive Edition v4.0)
-  Description: A premium, conversational assessment interface focusing on the Big 5 AI tools (20 Questions).
+  Artifact: Interactive AI Competency Terminal (Offline Edition v5.1 - System Fonts)
+  Description: Serverless, API-free assessment tool using only System Fonts (No Google Fonts).
   Author: Claude 4.5 Vibe Coding Expert
-  Tech Stack: React 18, Tailwind CSS, Lucide Icons
+  Tech Stack: React 18, Tailwind CSS (via CDN)
 -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Competency Terminal | Executive</title>
+    <title>AI Competency Terminal | Offline Executive</title>
     <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Pretendard:wght@300;400;600;700&display=swap');
+        /* System Font Stacks: No external imports needed */
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Malgun Gothic", sans-serif; 
+            background-color: #020408; 
+            color: #e2e8f0; 
+            overflow: hidden; 
+        }
         
-        body { font-family: 'Pretendard', sans-serif; background-color: #020408; color: #e2e8f0; overflow: hidden; }
-        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-mono { 
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; 
+        }
         
-        /* Premium Glass Terminal */
         .glass-terminal { 
             background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(10, 10, 10, 0.98) 100%);
             backdrop-filter: blur(24px); 
@@ -29,7 +35,6 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
         
-        /* Subtle Grid Background */
         .bg-grid {
             background-size: 40px 40px;
             background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
@@ -37,11 +42,9 @@
             mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
         }
 
-        /* Animations */
         @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
         .animate-slide-up { animation: slideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
         
-        /* Interactive Elements */
         .btn-option {
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
@@ -56,7 +59,6 @@
         }
         .gold-text { background: linear-gradient(135deg, #FFD700, #FDB931); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
@@ -71,146 +73,73 @@
 <script type="text/babel">
     const { useState, useEffect, useRef } = React;
 
+    // --- 20 Questions Data (Focusing on Big 5 Tools) ---
     const questions = [
-        // --- SECTION 1: ChatGPT (OpenAI) ---
-        {
-            id: 1, type: "Data Analysis",
-            text: "엑셀 파일(CSV)을 업로드하여 복잡한 통계 분석을 수행하고, 파이썬 코드를 실행해 그래프를 시각화해야 합니다. 가장 적합한 모드는?",
-            options: [ { label: "ChatGPT (Advanced Data Analysis)", score: 10 }, { label: "Claude 3.5 Sonnet", score: 0 }, { label: "Midjourney", score: 0 }, { label: "Grok", score: 0 } ],
-            feedback: "ChatGPT의 고급 데이터 분석 기능은 샌드박스 환경에서 코드를 실행하여 정확한 분석과 시각화를 제공합니다."
-        },
-        {
-            id: 2, type: "Reasoning",
-            text: "복잡한 수학 문제나 과학적 추론이 필요하여, AI가 스스로 생각하는 시간(Chain of Thought)을 가진 후 답변하기를 원합니다.",
-            options: [ { label: "ChatGPT o1 (Reasoning Model)", score: 10 }, { label: "Grok 1.5", score: 0 }, { label: "Gemini Flash", score: 0 }, { label: "Perplexity", score: 0 } ],
-            feedback: "OpenAI의 o1 모델은 답변 전 '생각하는 과정'을 거쳐 복잡한 추론 문제 해결에 특화되어 있습니다."
-        },
-        {
-            id: 3, type: "Customization",
-            text: "우리 회사만의 규정과 매뉴얼을 학습시킨 '전용 챗봇'을 코딩 없이 구축하여 팀원들과 공유하고 싶습니다.",
-            options: [ { label: "GPTs (Custom GPT)", score: 10 }, { label: "Claude Projects", score: 5 }, { label: "Perplexity Collections", score: 0 }, { label: "Grok", score: 0 } ],
-            feedback: "GPTs 기능을 사용하면 코딩 없이 지침과 문서를 업로드하여 맞춤형 챗봇을 쉽게 제작하고 배포할 수 있습니다."
-        },
-        {
-            id: 4, type: "Voice Mode",
-            text: "이동 중에 AI와 실시간으로 끊김 없이 대화(음성 인터랙션)하며 아이디어를 구체화하고 싶습니다.",
-            options: [ { label: "ChatGPT Advanced Voice Mode", score: 10 }, { label: "Midjourney", score: 0 }, { label: "Claude", score: 0 }, { label: "Perplexity", score: 0 } ],
-            feedback: "ChatGPT의 고급 음성 모드는 실시간 반응 속도와 감정 표현이 가능하여 자연스러운 대화가 가능합니다."
-        },
+        // ChatGPT (OpenAI)
+        { id: 1, type: "Data Analysis", text: "엑셀 파일(CSV)을 업로드하여 복잡한 통계 분석 및 시각화를 수행해야 합니다. 가장 적합한 도구는?", options: [ { label: "ChatGPT (Advanced Data)", score: 10 }, { label: "Claude 3.5 Sonnet", score: 0 }, { label: "Midjourney", score: 0 }, { label: "Grok", score: 0 } ], feedback: "ChatGPT의 고급 데이터 분석은 샌드박스에서 Python을 실행하여 정확한 분석을 제공합니다." },
+        { id: 2, type: "Reasoning", text: "복잡한 수학/과학 문제 해결을 위해 AI가 '생각하는 과정(CoT)'을 거쳐 답변하길 원합니다.", options: [ { label: "ChatGPT o1 (Reasoning)", score: 10 }, { label: "Grok 1.5", score: 0 }, { label: "Gemini Flash", score: 0 }, { label: "Perplexity", score: 0 } ], feedback: "OpenAI o1 모델은 답변 전 추론 과정을 거쳐 복잡한 문제 해결에 특화되어 있습니다." },
+        { id: 3, type: "Customization", text: "코딩 없이 우리 회사 매뉴얼을 학습시킨 '전용 챗봇'을 만들어 팀원과 공유하려면?", options: [ { label: "GPTs (Custom GPT)", score: 10 }, { label: "Claude Projects", score: 5 }, { label: "Perplexity", score: 0 }, { label: "Grok", score: 0 } ], feedback: "GPTs를 사용하면 노코드 방식으로 맞춤형 챗봇을 쉽게 구축할 수 있습니다." },
+        { id: 4, type: "Voice Mode", text: "이동 중 AI와 실시간으로 감정이 담긴 음성 대화를 나누고 싶습니다.", options: [ { label: "ChatGPT Advanced Voice", score: 10 }, { label: "Midjourney", score: 0 }, { label: "Claude", score: 0 }, { label: "Perplexity", score: 0 } ], feedback: "ChatGPT 고급 음성 모드는 실시간 반응과 풍부한 감정 표현이 가능합니다." },
+        
+        // Claude (Anthropic)
+        { id: 5, type: "Coding & UI", text: "프론트엔드 코드를 작성하고, 그 결과를 즉시 별도 창에서 미리보기(Preview) 하려면?", options: [ { label: "Claude Artifacts", score: 10 }, { label: "ChatGPT", score: 5 }, { label: "Gemini", score: 0 }, { label: "Grok", score: 0 } ], feedback: "Claude Artifacts는 코드 실행 결과를 즉시 시각화하여 개발 생산성을 높입니다." },
+        { id: 6, type: "Writing Style", text: "가장 사람 같고 자연스러운 한국어 비즈니스 이메일을 작성해야 합니다.", options: [ { label: "Claude 3.5 Sonnet", score: 10 }, { label: "Grok", score: 0 }, { label: "Perplexity", score: 0 }, { label: "Sora", score: 0 } ], feedback: "Claude는 문학적 뉘앙스와 자연스러운 한국어 작문 능력에서 탁월합니다." },
+        { id: 7, type: "Long Context", text: "책 한 권 분량(500페이지)을 한 번에 입력하고 내용을 분석시키고 싶습니다.", options: [ { label: "Claude 3 (200k+ Context)", score: 10 }, { label: "DALL-E 3", score: 0 }, { label: "Suno", score: 0 }, { label: "Grok", score: 0 } ], feedback: "Claude는 긴 문맥 처리 시 정보 유지력이 매우 뛰어납니다." },
 
-        // --- SECTION 2: Claude (Anthropic) ---
-        {
-            id: 5, type: "Coding & UI",
-            text: "프론트엔드 코드를 작성함과 동시에, 별도 창에서 실행 결과(React 컴포넌트 등)를 실시간으로 미리보기(Preview) 하고 싶습니다.",
-            options: [ { label: "Claude Artifacts", score: 10 }, { label: "ChatGPT", score: 5 }, { label: "Gemini", score: 0 }, { label: "Grok", score: 0 } ],
-            feedback: "Claude의 Artifacts 기능은 코드와 결과물을 별도 윈도우로 즉시 렌더링해주어 개발 생산성을 극대화합니다."
-        },
-        {
-            id: 6, type: "Writing Style",
-            text: "가장 '사람 같은', 자연스럽고 세련된 뉘앙스의 한국어 비즈니스 이메일을 작성해야 합니다. (창의적 글쓰기)",
-            options: [ { label: "Claude 3.5 Sonnet", score: 10 }, { label: "Grok", score: 0 }, { label: "Perplexity", score: 0 }, { label: "Sora", score: 0 } ],
-            feedback: "Claude는 문학적 뉘앙스와 자연스러운 한국어 구사 능력에서 현재 가장 높은 평가를 받고 있습니다."
-        },
-        {
-            id: 7, type: "Long Context",
-            text: "약 500페이지 분량의 소설책 전체를 한 번에 입력하고, 등장인물 간의 관계도를 분석시키고 싶습니다.",
-            options: [ { label: "Claude 3 (200k Context)", score: 10 }, { label: "DALL-E 3", score: 0 }, { label: "Suno", score: 0 }, { label: "Grok", score: 0 } ],
-            feedback: "Claude는 긴 문맥(Large Context Window) 처리 시 정보 손실(Needle in a Haystack)이 가장 적은 모델 중 하나입니다."
-        },
+        // Gemini (Google)
+        { id: 8, type: "Ecosystem", text: "Google Drive, Docs, Gmail의 내용을 AI가 직접 읽어와 보고서를 쓰게 하려면?", options: [ { label: "Gemini for Workspace", score: 10 }, { label: "ChatGPT", score: 0 }, { label: "Claude", score: 0 }, { label: "Perplexity", score: 0 } ], feedback: "Gemini는 구글 워크스페이스와 네이티브로 연동되어 개인 데이터를 안전하게 활용합니다." },
+        { id: 9, type: "Multimodal Video", text: "1시간짜리 영상을 업로드하여 텍스트 변환 없이 내용을 시각적으로 이해하고 요약하게 하려면?", options: [ { label: "Gemini 1.5 Pro", score: 10 }, { label: "Claude", score: 0 }, { label: "Perplexity", score: 0 }, { label: "Grok", score: 0 } ], feedback: "Gemini 1.5 Pro는 긴 영상의 시각/청각 정보를 동시에 처리하는 멀티모달 능력이 강력합니다." },
+        { id: 10, type: "Massive Context", text: "100만 토큰 이상의 방대한 자료를 한 번에 처리해야 합니다.", options: [ { label: "Gemini 1.5 Pro (1M+)", score: 10 }, { label: "ChatGPT", score: 5 }, { label: "Grok", score: 0 }, { label: "Midjourney", score: 0 } ], feedback: "Gemini 1.5 Pro는 상용 모델 중 가장 큰 컨텍스트 윈도우를 제공합니다." },
 
-        // --- SECTION 3: Gemini (Google) ---
-        {
-            id: 8, type: "Ecosystem",
-            text: "Google Drive에 있는 회의록과 Gmail 내용을 AI가 직접 읽어와서 이번 주 주간 보고서를 작성하게 하고 싶습니다.",
-            options: [ { label: "Gemini for Workspace", score: 10 }, { label: "ChatGPT", score: 0 }, { label: "Claude", score: 0 }, { label: "Perplexity", score: 0 } ],
-            feedback: "Gemini는 구글 워크스페이스(Docs, Drive, Gmail)와 네이티브로 연동되어 개인 데이터를 안전하게 활용합니다."
-        },
-        {
-            id: 9, type: "Multimodal Video",
-            text: "1시간짜리 유튜브 영상이나 회의 녹화본 파일을 업로드하여, 텍스트 변환 없이 영상 내용을 시각적으로 이해하고 요약하게 하려면?",
-            options: [ { label: "Gemini 1.5 Pro", score: 10 }, { label: "Claude", score: 0 }, { label: "Perplexity", score: 0 }, { label: "Grok", score: 0 } ],
-            feedback: "Gemini 1.5 Pro는 긴 영상을 프레임 단위로 입력받아 시각/청각 정보를 동시에 분석할 수 있는 멀티모달 강점을 가집니다."
-        },
-        {
-            id: 10, type: "Massive Context",
-            text: "수백 개의 문서와 코드 파일을 포함한 100만 토큰 이상의 방대한 데이터를 한 번에 처리해야 합니다.",
-            options: [ { label: "Gemini 1.5 Pro (1M+ Token)", score: 10 }, { label: "ChatGPT (128k)", score: 5 }, { label: "Grok", score: 0 }, { label: "Midjourney", score: 0 } ],
-            feedback: "Gemini 1.5 Pro는 상용 모델 중 가장 큰 컨텍스트 윈도우(100만 토큰 이상)를 제공합니다."
-        },
+        // Perplexity (Search)
+        { id: 11, type: "Citations", text: "답변의 근거가 되는 '정확한 출처(각주)'를 실시간 웹 검색으로 검증하며 리서치해야 합니다.", options: [ { label: "Perplexity Pro", score: 10 }, { label: "Midjourney", score: 0 }, { label: "Claude", score: 3 }, { label: "Sora", score: 0 } ], feedback: "Perplexity는 모든 주장에 대해 클릭 가능한 출처를 제공하는 답변 엔진입니다." },
+        { id: 12, type: "Deep Research", text: "단순 검색을 넘어, AI가 스스로 계획을 세우고 심층 리서치를 수행해 보고서를 만들려면?", options: [ { label: "Perplexity Deep Research", score: 10 }, { label: "Grok", score: 0 }, { label: "Suno", score: 0 }, { label: "DALL-E", score: 0 } ], feedback: "Deep Research 기능은 주제에 대해 다각도로 깊이 있는 조사를 수행합니다." },
+        { id: 13, type: "Academic Search", text: "일반 블로그가 아닌 '학술 논문'만을 대상으로 전문적인 정보를 검색하고 싶습니다.", options: [ { label: "Perplexity (Focus: Academic)", score: 10 }, { label: "ChatGPT", score: 5 }, { label: "Grok", score: 0 }, { label: "Claude", score: 0 } ], feedback: "Perplexity는 검색 범위를 학술 자료로 한정하는 Focus 기능을 제공합니다." },
 
-        // --- SECTION 4: Perplexity (Search) ---
-        {
-            id: 11, type: "Citations",
-            text: "최신 시장 동향 보고서를 작성 중입니다. AI가 답변한 내용의 '정확한 출처(각주)'를 실시간 웹 검색 기반으로 검증해야 합니다.",
-            options: [ { label: "Perplexity Pro", score: 10 }, { label: "Midjourney", score: 0 }, { label: "Claude", score: 3 }, { label: "Sora", score: 0 } ],
-            feedback: "Perplexity는 '답변 엔진'으로서 모든 주장에 대해 클릭 가능한 정확한 출처(Citation)를 제공하는 것이 핵심입니다."
-        },
-        {
-            id: 12, type: "Deep Research",
-            text: "단순 검색이 아니라, AI가 스스로 여러 단계의 검색 계획을 세우고 심층적인 리서치를 수행하여 포괄적인 보고서를 받으려면?",
-            options: [ { label: "Perplexity Deep Research/Pages", score: 10 }, { label: "Grok", score: 0 }, { label: "Suno", score: 0 }, { label: "DALL-E", score: 0 } ],
-            feedback: "Perplexity는 단순 검색을 넘어, 주제에 대한 심층 리서치를 수행하고 이를 구조화된 페이지로 생성해주는 기능을 제공합니다."
-        },
-        {
-            id: 13, type: "Academic Search",
-            text: "일반 웹 문서가 아닌, 학술 논문(Academic Papers) 위주로 검색하여 전문적인 레퍼런스를 찾고 싶습니다.",
-            options: [ { label: "Perplexity (Focus: Academic)", score: 10 }, { label: "ChatGPT", score: 5 }, { label: "Grok", score: 0 }, { label: "Claude", score: 0 } ],
-            feedback: "Perplexity는 검색 대상을 'Academic'으로 한정하여 논문 및 학술 자료만을 기반으로 답변할 수 있습니다."
-        },
+        // Grok (xAI)
+        { id: 14, type: "Real-time Social", text: "X(트위터)의 실시간 여론과 속보를 누구보다 빠르게 파악해야 합니다.", options: [ { label: "Grok", score: 10 }, { label: "ChatGPT", score: 3 }, { label: "Gemini", score: 3 }, { label: "Claude", score: 0 } ], feedback: "Grok은 X의 전체 데이터에 실시간 접근 가능하여 최신 트렌드 파악에 유리합니다." },
+        { id: 15, type: "Unfiltered Fun", text: "필터링이 덜 된, 솔직하고 유머러스한(풍자적) 답변을 원합니다.", options: [ { label: "Grok (Fun Mode)", score: 10 }, { label: "Claude", score: 0 }, { label: "Gemini", score: 0 }, { label: "Perplexity", score: 0 } ], feedback: "Grok은 Fun Mode를 통해 PC주의에 덜 구애받는 자유로운 답변을 제공합니다." },
+        { id: 16, type: "Multi-Model", text: "하나의 질문에 대해 여러 최신 오픈소스 모델들의 답변을 비교하고 싶습니다.", options: [ { label: "Grok 2 / Poe", score: 5 }, { label: "Perplexity", score: 5 }, { label: "All of the above", score: 5 }, { label: "ChatGPT", score: 0 } ], feedback: "최신 플랫폼들은 다양한 모델을 선택해 사용할 수 있는 옵션을 제공합니다." },
 
-        // --- SECTION 5: Grok (xAI) ---
-        {
-            id: 14, type: "Real-time Social",
-            text: "지금 이 순간 X(구 트위터)에서 발생하고 있는 실시간 여론과 속보를 가장 빠르게 파악해야 합니다.",
-            options: [ { label: "Grok", score: 10 }, { label: "ChatGPT", score: 3 }, { label: "Gemini", score: 3 }, { label: "Claude", score: 0 } ],
-            feedback: "Grok은 X(Twitter)의 전체 데이터 스트림에 실시간으로 접근할 수 있어, 뉴스보다 빠른 소셜 트렌드 파악에 유리합니다."
-        },
-        {
-            id: 15, type: "Unfiltered Fun",
-            text: "지나치게 정제된 답변보다는, 유머러스하고 풍자적이며 필터링이 덜 된 '솔직한' 답변을 원합니다.",
-            options: [ { label: "Grok (Fun Mode)", score: 10 }, { label: "Claude", score: 0 }, { label: "Gemini", score: 0 }, { label: "Perplexity", score: 0 } ],
-            feedback: "Grok은 'Fun Mode'를 통해 정치적 올바름(PC)에 덜 구애받는, 풍자적이고 재치 있는 답변 스타일을 제공합니다."
-        },
-        {
-            id: 16, type: "Multi-View",
-            text: "하나의 질문에 대해 여러 AI 모델(Llama, Mistral 등)의 답변을 동시에 비교해보고 싶습니다. (플랫폼 기능)",
-            options: [ { label: "Poe / Perplexity / Grok 2", score: 5 }, { label: "Grok 2 (Beta)", score: 5 }, { label: "All of the above", score: 5 }, { label: "ChatGPT", score: 0 } ],
-            feedback: "최근 플랫폼들은 단일 모델을 넘어 다양한 오픈소스 모델을 선택해 사용할 수 있는 옵션을 제공하는 추세입니다."
-        },
-
-        // --- SECTION 6: Specialized Tools (Non-Text) ---
-        {
-            id: 17, type: "Image Gen",
-            text: "광고 시안용으로 '사진인지 그림인지 구분할 수 없는' 최고 화질의 실사 이미지가 필요합니다. (디스코드 기반)",
-            options: [ { label: "Midjourney v6", score: 10 }, { label: "DALL-E 3", score: 5 }, { label: "Grok", score: 0 }, { label: "Claude", score: 0 } ],
-            feedback: "Midjourney는 현재 이미지 생성 AI 중 가장 뛰어난 디테일과 사실적인 조명 처리 능력을 보유하고 있습니다."
-        },
-        {
-            id: 18, type: "Video Gen",
-            text: "텍스트 프롬프트만으로 1분 분량의 고화질 영상을 생성하되, 물리 법칙이 반영된 자연스러운 움직임을 원합니다.",
-            options: [ { label: "Sora (OpenAI)", score: 10 }, { label: "Gemini", score: 0 }, { label: "Perplexity", score: 0 }, { label: "Claude", score: 0 } ],
-            feedback: "Sora는 텍스트를 이해하고 물리 세계를 시뮬레이션하여 고품질 비디오를 생성하는 모델입니다."
-        },
-        {
-            id: 19, type: "Knowledge Audio",
-            text: "영어 논문 PDF를 업로드했더니, 두 명의 AI 호스트가 내용을 분석해 재미있는 '라디오 팟캐스트'로 만들어주길 원합니다.",
-            options: [ { label: "Google NotebookLM", score: 10 }, { label: "ChatGPT Voice", score: 3 }, { label: "Siri", score: 0 }, { label: "Grok", score: 0 } ],
-            feedback: "NotebookLM의 Audio Overview 기능은 문서를 심층 분석하여 대화형 오디오 콘텐츠로 변환하는 독보적 기능입니다."
-        },
-        {
-            id: 20, type: "Focus",
-            text: "AI 도구 사용 능력이 아니라, 스마트폰 중독을 막고 '몰입(Deep Work)'을 돕는 AI 기반 스크린 타임 관리 앱은?",
-            options: [ { label: "Opal", score: 10 }, { label: "Forest", score: 5 }, { label: "Notion", score: 0 }, { label: "Slack", score: 0 } ],
-            feedback: "Opal은 AI를 활용해 사용자의 집중 패턴을 분석하고 앱 사용을 능동적으로 차단하여 디지털 웰빙을 돕습니다."
-        }
+        // Specialized Tools
+        { id: 17, type: "Image Gen", text: "광고용으로 '사진과 구분 불가능한' 초고화질 실사 이미지가 필요합니다.", options: [ { label: "Midjourney v6", score: 10 }, { label: "DALL-E 3", score: 5 }, { label: "Grok", score: 0 }, { label: "Claude", score: 0 } ], feedback: "Midjourney는 디테일과 사실적인 묘사에서 최고의 성능을 보입니다." },
+        { id: 18, type: "Video Gen", text: "텍스트 프롬프트만으로 물리 법칙이 반영된 고화질 영상을 생성하려면?", options: [ { label: "Sora (OpenAI)", score: 10 }, { label: "Gemini", score: 0 }, { label: "Perplexity", score: 0 }, { label: "Claude", score: 0 } ], feedback: "Sora는 물리 세계를 이해하고 시뮬레이션하는 Text-to-Video 모델입니다." },
+        { id: 19, type: "Knowledge Audio", text: "논문 PDF를 업로드하여 두 명의 호스트가 대화하는 '팟캐스트'로 변환해 듣고 싶습니다.", options: [ { label: "Google NotebookLM", score: 10 }, { label: "ChatGPT Voice", score: 3 }, { label: "Siri", score: 0 }, { label: "Grok", score: 0 } ], feedback: "NotebookLM의 Audio Overview는 문서를 대화형 오디오로 변환하는 독보적 기능입니다." },
+        { id: 20, type: "Focus", text: "스마트폰 앱 사용을 능동적으로 차단하여 '몰입 시간'을 확보해주는 AI 도구는?", options: [ { label: "Opal", score: 10 }, { label: "Forest", score: 5 }, { label: "Notion", score: 0 }, { label: "Slack", score: 0 } ], feedback: "Opal은 AI로 집중 패턴을 분석해 디지털 웰빙을 돕습니다." }
     ];
+
+    const STORAGE_KEY = 'ai_assessment_v5_data';
 
     const TerminalApp = () => {
         const [status, setStatus] = useState('BOOT'); 
         const [logs, setLogs] = useState([]);
         const [qIndex, setQIndex] = useState(0);
         const [score, setScore] = useState(0);
+        const [history, setHistory] = useState([]); // Save answer history
         const scrollRef = useRef(null);
+
+        // Load from LocalStorage on mount
+        useEffect(() => {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                const parsed = JSON.parse(savedData);
+                // If saved data exists and is not complete, resume
+                if (parsed.qIndex < questions.length && parsed.status !== 'RESULT') {
+                    setQIndex(parsed.qIndex);
+                    setScore(parsed.score);
+                    setHistory(parsed.history || []);
+                    setLogs([{ text: "이전 세션 데이터가 감지되었습니다. (Resuming Session...)", type: "success", id: "resume" }]);
+                    setStatus('QUIZ');
+                }
+            }
+        }, []);
+
+        // Save to LocalStorage whenever state changes
+        useEffect(() => {
+            if (status === 'QUIZ' || status === 'RESULT') {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIndex, score, status, history }));
+            }
+        }, [qIndex, score, status, history]);
 
         const addLog = (text, type = 'system') => {
             const newLog = { 
@@ -231,11 +160,11 @@
             if (status === 'BOOT') {
                 const bootSequence = async () => {
                     await new Promise(r => setTimeout(r, 500));
-                    addLog("EXEC_AI_ASSESSMENT_v4.0.exe 실행 중...", "cmd");
+                    addLog("OFFLINE_AI_ASSESSMENT.exe 초기화...", "cmd");
                     await new Promise(r => setTimeout(r, 600));
-                    addLog("5대 AI 모델 데이터베이스 로드 중 (GPT, Claude, Gemini, Perplexity, Grok)...", "cmd");
+                    addLog("로컬 데이터베이스 연결 중... (No Server)", "cmd");
                     await new Promise(r => setTimeout(r, 600));
-                    addLog("평가 모듈 준비 완료: [Total 20 Questions]", "success");
+                    addLog("준비 완료: 5대 AI 도구 평가 모듈 로드됨", "success");
                     await new Promise(r => setTimeout(r, 800));
                     setStatus('INTRO');
                 };
@@ -244,7 +173,12 @@
         }, [status]);
 
         const startQuiz = () => {
-            addLog("평가 세션을 시작합니다. (Session Started)", "info");
+            addLog("새로운 평가 세션 시작 (Session Started)", "info");
+            localStorage.removeItem(STORAGE_KEY); // Clear old data on new start
+            setQIndex(0);
+            setScore(0);
+            setHistory([]);
+            setLogs([]); // Clear logs visually
             setTimeout(() => {
                 setStatus('QUIZ');
                 addLog(`질문(QUESTION) 01 / ${questions.length} Ready`, "system");
@@ -258,6 +192,13 @@
                 const earnedScore = option.score;
                 setScore(s => s + earnedScore);
                 
+                // Save history
+                setHistory(prev => [...prev, { 
+                    q: questions[qIndex].text, 
+                    a: option.label, 
+                    pts: earnedScore 
+                }]);
+
                 const isCorrect = earnedScore === 10;
                 const resultMsg = isCorrect 
                     ? "분석: 탁월한 선택 (Excellent)" 
@@ -276,14 +217,34 @@
                         setStatus('ANALYZING');
                         setTimeout(() => setStatus('RESULT'), 1500);
                     }
-                }, 2000);
-            }, 400);
+                }, 1500);
+            }, 300);
+        };
+
+        const downloadReport = () => {
+            const date = new Date().toLocaleString();
+            let content = `[AI 역량 평가 결과 보고서]\n날짜: ${date}\n점수: ${score} / 200\n\n[상세 기록]\n`;
+            history.forEach((h, i) => {
+                content += `${i+1}. ${h.q}\n   선택: ${h.a} (${h.pts}점)\n\n`;
+            });
+            content += "\nGenerated by Offline AI Assessment Terminal";
+
+            const element = document.createElement("a");
+            const file = new Blob([content], {type: 'text/plain'});
+            element.href = URL.createObjectURL(file);
+            element.download = "AI_Assessment_Report.txt";
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+            addLog("파일 다운로드 완료: AI_Assessment_Report.txt", "success");
         };
 
         const restart = () => {
             setLogs([]);
             setQIndex(0);
             setScore(0);
+            setHistory([]);
+            localStorage.removeItem(STORAGE_KEY);
             setStatus('BOOT');
         };
 
@@ -318,15 +279,15 @@
                             <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
                             <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
                         </div>
-                        <span className="ml-3 font-mono text-xs text-slate-400 tracking-widest uppercase opacity-70">Executive AI Assessment v4.0</span>
+                        <span className="ml-3 font-mono text-xs text-slate-400 tracking-widest uppercase opacity-70">Offline Executive v5.0</span>
                     </div>
                     <div className="flex items-center gap-4">
                          <div className="text-xs font-mono text-slate-500">
                             SCORE: <span className="text-white">{score}</span> / 200
                         </div>
                         <div className="flex items-center gap-2 text-emerald-500/80 font-mono text-xs px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/20">
-                            <i data-lucide="activity" className="w-3 h-3 animate-pulse"></i>
-                            <span>ONLINE</span>
+                            <i data-lucide="wifi-off" className="w-3 h-3"></i>
+                            <span>OFFLINE MODE</span>
                         </div>
                     </div>
                 </div>
@@ -339,13 +300,14 @@
                     {status === 'INTRO' && (
                         <div className="mt-12 text-center animate-slide-up">
                             <div className="inline-flex p-4 rounded-full bg-white/5 border border-white/10 mb-6">
-                                <i data-lucide="cpu" className="w-12 h-12 text-indigo-400"></i>
+                                <i data-lucide="server-off" className="w-12 h-12 text-indigo-400"></i>
                             </div>
-                            <h1 className="text-3xl font-bold text-white mb-3 tracking-tight">AI Capability Assessment</h1>
+                            <h1 className="text-3xl font-bold text-white mb-3 tracking-tight">Offline AI Assessment</h1>
                             <p className="text-slate-400 mb-2 font-bold">Total 20 Questions (200 pts)</p>
                             <p className="text-slate-500 mb-8 max-w-lg mx-auto text-sm leading-relaxed">
-                                5대 핵심 도구(ChatGPT, Claude, Gemini, Perplexity, Grok)의<br/>
-                                심층적인 기능 이해와 적재적소 활용 능력을 검증합니다.
+                                100% 클라이언트 사이드 실행.<br/>
+                                API 키 불필요. 인터넷 연결 불필요.<br/>
+                                중간 자동 저장(Local Storage) 지원.
                             </p>
                             <button onClick={startQuiz} className="group relative inline-flex items-center justify-center px-8 py-3 font-bold text-white transition-all duration-200 bg-indigo-600 font-lg rounded-lg hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600">
                                 <span>평가 시작 (START)</span>
@@ -395,7 +357,7 @@
                             <div className="inline-block animate-spin text-emerald-500 mb-3">
                                 <i data-lucide="loader" className="w-8 h-8"></i>
                             </div>
-                            <p className="text-emerald-500 text-xs font-mono tracking-widest animate-pulse">CALCULATING FINAL SCORE...</p>
+                            <p className="text-emerald-500 text-xs font-mono tracking-widest animate-pulse">GENERATING LOCAL REPORT...</p>
                         </div>
                     )}
 
@@ -404,7 +366,7 @@
                         <div className="mt-8 animate-slide-up border border-indigo-500/20 bg-gradient-to-br from-indigo-900/10 to-slate-900/50 p-8 rounded-2xl text-center relative overflow-hidden">
                             <div className="absolute top-0 w-full h-[1px] bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent left-0"></div>
                             
-                            <h2 className="text-indigo-400 text-xs font-bold uppercase tracking-[0.3em] mb-4">Assessment Report</h2>
+                            <h2 className="text-indigo-400 text-xs font-bold uppercase tracking-[0.3em] mb-4">Final Local Report</h2>
                             
                             <div className="flex justify-center items-end gap-2 mb-2">
                                 <span className="text-6xl font-bold text-white tracking-tighter gold-text">{score}</span>
@@ -417,25 +379,16 @@
                                  score >= 100 ? "Advanced User (숙련자)" : "AI Learner (입문자)"}
                             </div>
                             
-                            <div className="grid grid-cols-2 gap-4 max-w-lg mx-auto mb-8">
-                                <div className="bg-slate-800/50 p-4 rounded-lg text-center border border-white/5">
-                                    <div className="text-xs text-slate-500 mb-1">Text & Logic</div>
-                                    <div className={score >= 100 ? "text-emerald-400 font-bold" : "text-amber-400"}>
-                                        {score >= 100 ? "Strong" : "Review Needed"}
-                                    </div>
-                                </div>
-                                <div className="bg-slate-800/50 p-4 rounded-lg text-center border border-white/5">
-                                    <div className="text-xs text-slate-500 mb-1">Tools & Ecosystem</div>
-                                    <div className={score >= 140 ? "text-emerald-400 font-bold" : "text-amber-400"}>
-                                        {score >= 140 ? "Expert" : "Developing"}
-                                    </div>
-                                </div>
+                            <div className="flex justify-center gap-4">
+                                <button onClick={downloadReport} className="text-white text-sm flex items-center justify-center gap-2 transition-colors px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 font-bold shadow-lg shadow-emerald-900/20">
+                                    <i data-lucide="download" className="w-4 h-4"></i>
+                                    결과 다운로드 (.txt)
+                                </button>
+                                <button onClick={restart} className="text-slate-400 hover:text-white text-sm flex items-center justify-center gap-2 transition-colors px-6 py-3 rounded-full bg-white/5 hover:bg-white/10">
+                                    <i data-lucide="refresh-cw" className="w-4 h-4"></i>
+                                    다시 시작
+                                </button>
                             </div>
-
-                            <button onClick={restart} className="text-slate-400 hover:text-white text-sm flex items-center justify-center gap-2 mx-auto transition-colors px-6 py-3 rounded-full bg-white/5 hover:bg-white/10">
-                                <i data-lucide="refresh-cw" className="w-4 h-4"></i>
-                                평가 다시 시작 (Restart)
-                            </button>
                         </div>
                     )}
                     
